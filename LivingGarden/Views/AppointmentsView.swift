@@ -98,7 +98,8 @@ struct AppointmentsView: View {
                         questionsSection
                             .id("doctorQuestions")
                     }
-                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
                 }
                 .onAppear {
                     if focusQuestions {
@@ -491,7 +492,8 @@ private struct AppointmentFormView: View {
                         .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .opacity(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.5 : 1)
                     }
-                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
                 }
             }
             .navigationTitle(appointment == nil ? "New appointment" : "Edit appointment")

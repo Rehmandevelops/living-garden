@@ -11,6 +11,11 @@ struct VerdantBackdrop: View {
     @State private var drift: Bool = false
 
     var body: some View {
+        // GeometryReader pins the backdrop to the proposed (screen) size.
+        // Without it the 560pt hills set the ZStack's ideal width, so every
+        // screen using this backdrop laid out wider than the phone and its
+        // content was centred and clipped on both sides.
+        GeometryReader { geometry in
         ZStack {
             LinearGradient(
                 colors: colorScheme == .dark
@@ -57,6 +62,9 @@ struct VerdantBackdrop: View {
                     )
                     .opacity(drift ? 0.35 : 0.9)
             }
+        }
+        .frame(width: geometry.size.width, height: geometry.size.height)
+        .clipped()
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
@@ -287,7 +295,8 @@ struct LogView: View {
                             }
                         }
                     }
-                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
                 }
             }
             .navigationTitle("Log")

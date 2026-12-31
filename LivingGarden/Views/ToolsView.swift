@@ -141,7 +141,8 @@ struct ToolsView: View {
                         .gardenCard()
                         .accessibilityElement(children: .combine)
                     }
-                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
                 }
             }
             .navigationTitle("Tools")
@@ -270,6 +271,7 @@ private struct KickCounterView: View {
                         }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
             }
         }
@@ -555,6 +557,7 @@ private struct ContractionTimerView: View {
                         }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
             }
         }

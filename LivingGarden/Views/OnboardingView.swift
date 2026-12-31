@@ -32,7 +32,7 @@ struct OnboardingView: View {
         case .scan:
             return WeekEngine.dueDate(scanDate: scanDate, weeks: scanWeeks, days: scanDays, calendar: calendar)
         case .dueDate:
-            return dueDate
+            return WeekEngine.normalizedDueDate(dueDate, calendar: calendar)
         }
     }
 

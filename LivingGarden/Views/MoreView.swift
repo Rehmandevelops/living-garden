@@ -27,16 +27,16 @@ struct MoreView: View {
 
     private var computedDueDate: Date {
         let calendar = Calendar.current
+        let raw: Date
         switch datingMethod {
         case .dueDate:
-            return dueDate
+            raw = dueDate
         case .lastPeriod:
-            return calendar.date(byAdding: .day, value: 280, to: lastPeriodDate) ?? dueDate
+            raw = WeekEngine.dueDate(fromLMP: lastPeriodDate, calendar: calendar)
         case .scan:
-            let gestationalDaysAtScan = scanWeeks * 7 + scanDays
-            return calendar.date(
-                byAdding: .day, value: 280 - gestationalDaysAtScan, to: scanDate) ?? dueDate
+            raw = WeekEngine.dueDate(scanDate: scanDate, weeks: scanWeeks, days: scanDays, calendar: calendar)
         }
+        return WeekEngine.normalizedDueDate(raw, calendar: calendar)
     }
 
     private var exportText: String {
@@ -76,7 +76,8 @@ struct MoreView: View {
                         }
                         dangerCard
                     }
-                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
                 }
             }
             .navigationTitle("More")
@@ -688,7 +689,8 @@ private struct PauseSheetView: View {
                         .buttonStyle(VerdantButtonStyle(filled: false))
                         .foregroundStyle(.red)
                     }
-                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
                 }
             }
             .navigationTitle("Pause tracking")
@@ -757,6 +759,7 @@ private struct PrivacyPolicyView: View {
                         .gardenCard()
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
             }
         }
