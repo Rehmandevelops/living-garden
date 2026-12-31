@@ -146,6 +146,14 @@ struct ToolsView: View {
             }
             .navigationTitle("Tools")
             .navigationBarTitleDisplayMode(.inline)
+        #if DEBUG
+        .navigationDestination(isPresented: Binding(get: { debugPush == "kick" }, set: { if !$0 { debugPush = nil } })) { KickCounterView() }
+        .navigationDestination(isPresented: Binding(get: { debugPush == "contraction" }, set: { if !$0 { debugPush = nil } })) { ContractionTimerView() }
+        .navigationDestination(isPresented: Binding(get: { debugPush == "appointments" }, set: { if !$0 { debugPush = nil } })) { AppointmentsView() }
+        .navigationDestination(isPresented: Binding(get: { debugPush == "questions" }, set: { if !$0 { debugPush = nil } })) { AppointmentsView(focusQuestions: true) }
+        .navigationDestination(isPresented: Binding(get: { debugPush == "warnings" }, set: { if !$0 { debugPush = nil } })) { SafetyView() }
+        #endif
+        }
     }
 
     private var lastKickText: String {
@@ -167,15 +175,6 @@ struct ToolsView: View {
             return "Add your next visit"
         }
         return "Next: \(nextAppointment.date.formatted(date: .abbreviated, time: .shortened))"
-        }
-        #if DEBUG
-        .navigationDestination(isPresented: Binding(get: { debugPush == "kick" }, set: { if !$0 { debugPush = nil } })) { KickCounterView() }
-        .navigationDestination(isPresented: Binding(get: { debugPush == "contraction" }, set: { if !$0 { debugPush = nil } })) { ContractionTimerView() }
-        .navigationDestination(isPresented: Binding(get: { debugPush == "appointments" }, set: { if !$0 { debugPush = nil } })) { AppointmentsView() }
-        .navigationDestination(isPresented: Binding(get: { debugPush == "questions" }, set: { if !$0 { debugPush = nil } })) { AppointmentsView(focusQuestions: true) }
-        .navigationDestination(isPresented: Binding(get: { debugPush == "warnings" }, set: { if !$0 { debugPush = nil } })) { SafetyView() }
-        #endif
-
     }
 
     private func toolCard(symbol: String, title: String, detail: String) -> some View {

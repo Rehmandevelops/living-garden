@@ -227,8 +227,7 @@ struct MoreView: View {
                 dateRow(
                     label: "Due date from your care team",
                     selection: $dueDate,
-                    range: Date().addingTimeInterval(-30 * 24 * 60 * 60)
-                        ...Date().addingTimeInterval(320 * 24 * 60 * 60)
+                    range: Date().addingTimeInterval(-30 * 24 * 60 * 60)...Date().addingTimeInterval(320 * 24 * 60 * 60)
                 )
             }
 
