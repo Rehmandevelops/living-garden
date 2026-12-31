@@ -4,7 +4,9 @@ import SwiftUI
 /// filled, the current week is ringed, and tapping any stone opens that
 /// week's preview — tree, size, development, body changes and tip — right
 /// under the stone.
-struct TimelineView: View {
+/// Named GardenTimelineView (not TimelineView) so it never shadows
+/// SwiftUI's TimelineView schedule API used by the kick/contraction timers.
+struct GardenTimelineView: View {
     @EnvironmentObject private var store: GardenStore
     @State private var selectedWeek: Int? = nil
     @State private var didScrollToCurrent: Bool = false

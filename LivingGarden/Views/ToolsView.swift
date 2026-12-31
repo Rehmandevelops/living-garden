@@ -315,7 +315,7 @@ private struct KickCounterView: View {
             }
             .accessibilityHidden(true)
 
-            TimelineView(.periodic(from: .now, by: 1)) { context in
+            SwiftUI.TimelineView(.periodic(from: .now, by: 1)) { context in
                 let elapsed = elapsedSeconds(at: context.date)
                 VStack(spacing: 6) {
                     Text("\(count)")
@@ -597,7 +597,7 @@ private struct ContractionTimerView: View {
 
     private var timerCard: some View {
         VStack(spacing: 18) {
-            TimelineView(.periodic(from: .now, by: 1)) { context in
+            SwiftUI.TimelineView(.periodic(from: .now, by: 1)) { context in
                 VStack(spacing: 6) {
                     if let activeContraction {
                         Text(verdantDurationText(max(0, Int(context.date.timeIntervalSince(activeContraction.startedAt)))))
