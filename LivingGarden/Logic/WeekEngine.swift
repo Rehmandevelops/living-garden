@@ -47,16 +47,30 @@ public enum WeekEngine {
         return (weeks: total / 7, days: total % 7, totalDays: total)
     }
 
+    /// Canonical form of a due date: midday (12:00) of that calendar
+    /// day in `calendar`. A due date is a calendar day, not a moment:
+    /// stored at start-of-day in Karachi (UTC+5) it is still the
+    /// previous evening in London, so reading it there shifted the
+    /// week by a day. Midday keeps the same calendar day across
+    /// timezone changes of up to ±12 hours, and `startOfDay` in
+    /// `dayDifference` still yields exact whole-day maths.
+    public static func normalizedDueDate(_ date: Date, calendar: Calendar = .current) -> Date {
+        let start = calendar.startOfDay(for: date)
+        return calendar.date(byAdding: .hour, value: 12, to: start) ?? start
+    }
+
     /// Due date from the first day of the last menstrual period:
-    /// LMP + 280 calendar days, at start of day.
+    /// LMP + 280 calendar days, canonicalised to midday (see
+    /// `normalizedDueDate`).
     public static func dueDate(fromLMP lmp: Date, calendar: Calendar = .current) -> Date {
         let start = calendar.startOfDay(for: lmp)
-        return calendar.date(byAdding: .day, value: fullTermDays, to: start) ?? start
+        let due = calendar.date(byAdding: .day, value: fullTermDays, to: start) ?? start
+        return normalizedDueDate(due, calendar: calendar)
     }
 
     /// Due date from a scan: on `scanDate` the pregnancy measured
     /// `weeks` + `days`, so the due date is the remaining days of the
-    /// 280-day term after the scan day, at start of day.
+    /// 280-day term after the scan day, canonicalised to midday.
     /// Out-of-range inputs are clamped (weeks 0…42, days 0…6) rather
     /// than producing a nonsensical date.
     public static func dueDate(
@@ -70,7 +84,8 @@ public enum WeekEngine {
         let measuredDays = min(clampedWeeks * 7 + clampedDays, maxGestationalDays)
         let remaining = fullTermDays - measuredDays
         let start = calendar.startOfDay(for: scanDate)
-        return calendar.date(byAdding: .day, value: remaining, to: start) ?? start
+        let due = calendar.date(byAdding: .day, value: remaining, to: start) ?? start
+        return normalizedDueDate(due, calendar: calendar)
     }
 
     /// Trimester for a gestational week, following the NHS
