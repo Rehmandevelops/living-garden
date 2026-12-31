@@ -80,7 +80,7 @@ struct RootView: View {
             NavigationStack { TodayView() }
                 .tabItem { Label("Today", systemImage: "leaf.fill") }
                 .tag(0)
-            NavigationStack { TimelineView() }
+            NavigationStack { GardenTimelineView() }
                 .tabItem { Label("Timeline", systemImage: "point.3.connected.trianglepath.dotted") }
                 .tag(1)
             NavigationStack { LogView() }
