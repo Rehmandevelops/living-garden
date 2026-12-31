@@ -1,0 +1,18 @@
+# One screen per line: a name, then the launch arguments that open it.
+# The app reads `-screen <name>` in DEBUG builds with flagged sample
+# data. Each screen is photographed in light and dark by ci/build_ios.sh.
+onboarding -screen onboarding
+today -screen today
+timeline -screen timeline
+log -screen log
+tools -screen tools
+more -screen more
+appointments -screen appointments
+questions -screen questions
+kick -screen kick
+contraction -screen contraction
+export -screen export
+settings -screen settings
+privacy -screen privacy
+warnings -screen warnings
+loss -screen loss
